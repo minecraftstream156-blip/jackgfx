@@ -11,6 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as MarketingRouteImport } from './routes/_marketing'
+import { Route as MarketingIndexRouteImport } from './routes/_marketing.index'
+import { Route as MarketingServicesRouteImport } from './routes/_marketing.services'
+import { Route as MarketingProjectsRouteImport } from './routes/_marketing.projects'
+import { Route as MarketingPortfolioRouteImport } from './routes/_marketing.portfolio'
+import { Route as MarketingFaqRouteImport } from './routes/_marketing.faq'
+import { Route as MarketingContactRouteImport } from './routes/_marketing.contact'
+import { Route as MarketingBlogRouteImport } from './routes/_marketing.blog'
+import { Route as MarketingAboutRouteImport } from './routes/_marketing.about'
+import { Route as MarketingPortfolioSlugRouteImport } from './routes/_marketing.portfolio.$slug'
+import { Route as MarketingBlogSlugRouteImport } from './routes/_marketing.blog.$slug'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -21,30 +31,143 @@ const MarketingRoute = MarketingRouteImport.update({
   id: '/_marketing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketingIndexRoute = MarketingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingServicesRoute = MarketingServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingProjectsRoute = MarketingProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingPortfolioRoute = MarketingPortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingFaqRoute = MarketingFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingContactRoute = MarketingContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingBlogRoute = MarketingBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingAboutRoute = MarketingAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingPortfolioSlugRoute = MarketingPortfolioSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MarketingPortfolioRoute,
+} as any)
+const MarketingBlogSlugRoute = MarketingBlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MarketingBlogRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof MarketingRoute
+  '/': typeof MarketingIndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/about': typeof MarketingAboutRoute
+  '/blog': typeof MarketingBlogRouteWithChildren
+  '/contact': typeof MarketingContactRoute
+  '/faq': typeof MarketingFaqRoute
+  '/portfolio': typeof MarketingPortfolioRouteWithChildren
+  '/projects': typeof MarketingProjectsRoute
+  '/services': typeof MarketingServicesRoute
+  '/blog/$slug': typeof MarketingBlogSlugRoute
+  '/portfolio/$slug': typeof MarketingPortfolioSlugRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof MarketingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/about': typeof MarketingAboutRoute
+  '/blog': typeof MarketingBlogRouteWithChildren
+  '/contact': typeof MarketingContactRoute
+  '/faq': typeof MarketingFaqRoute
+  '/portfolio': typeof MarketingPortfolioRouteWithChildren
+  '/projects': typeof MarketingProjectsRoute
+  '/services': typeof MarketingServicesRoute
+  '/': typeof MarketingIndexRoute
+  '/blog/$slug': typeof MarketingBlogSlugRoute
+  '/portfolio/$slug': typeof MarketingPortfolioSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_marketing': typeof MarketingRoute
+  '/_marketing': typeof MarketingRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_marketing/about': typeof MarketingAboutRoute
+  '/_marketing/blog': typeof MarketingBlogRouteWithChildren
+  '/_marketing/contact': typeof MarketingContactRoute
+  '/_marketing/faq': typeof MarketingFaqRoute
+  '/_marketing/portfolio': typeof MarketingPortfolioRouteWithChildren
+  '/_marketing/projects': typeof MarketingProjectsRoute
+  '/_marketing/services': typeof MarketingServicesRoute
+  '/_marketing/': typeof MarketingIndexRoute
+  '/_marketing/blog/$slug': typeof MarketingBlogSlugRoute
+  '/_marketing/portfolio/$slug': typeof MarketingPortfolioSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/sitemap.xml'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/faq'
+    | '/portfolio'
+    | '/projects'
+    | '/services'
+    | '/blog/$slug'
+    | '/portfolio/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/_marketing' | '/sitemap.xml'
+  to:
+    | '/sitemap.xml'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/faq'
+    | '/portfolio'
+    | '/projects'
+    | '/services'
+    | '/'
+    | '/blog/$slug'
+    | '/portfolio/$slug'
+  id:
+    | '__root__'
+    | '/_marketing'
+    | '/sitemap.xml'
+    | '/_marketing/about'
+    | '/_marketing/blog'
+    | '/_marketing/contact'
+    | '/_marketing/faq'
+    | '/_marketing/portfolio'
+    | '/_marketing/projects'
+    | '/_marketing/services'
+    | '/_marketing/'
+    | '/_marketing/blog/$slug'
+    | '/_marketing/portfolio/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  MarketingRoute: typeof MarketingRoute
+  MarketingRoute: typeof MarketingRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -64,11 +187,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_marketing/': {
+      id: '/_marketing/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof MarketingIndexRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/services': {
+      id: '/_marketing/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof MarketingServicesRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/projects': {
+      id: '/_marketing/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof MarketingProjectsRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/portfolio': {
+      id: '/_marketing/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof MarketingPortfolioRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/faq': {
+      id: '/_marketing/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof MarketingFaqRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/contact': {
+      id: '/_marketing/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof MarketingContactRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/blog': {
+      id: '/_marketing/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof MarketingBlogRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/about': {
+      id: '/_marketing/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof MarketingAboutRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/portfolio/$slug': {
+      id: '/_marketing/portfolio/$slug'
+      path: '/$slug'
+      fullPath: '/portfolio/$slug'
+      preLoaderRoute: typeof MarketingPortfolioSlugRouteImport
+      parentRoute: typeof MarketingPortfolioRoute
+    }
+    '/_marketing/blog/$slug': {
+      id: '/_marketing/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof MarketingBlogSlugRouteImport
+      parentRoute: typeof MarketingBlogRoute
+    }
   }
 }
 
+interface MarketingBlogRouteChildren {
+  MarketingBlogSlugRoute: typeof MarketingBlogSlugRoute
+}
+
+const MarketingBlogRouteChildren: MarketingBlogRouteChildren = {
+  MarketingBlogSlugRoute: MarketingBlogSlugRoute,
+}
+
+const MarketingBlogRouteWithChildren = MarketingBlogRoute._addFileChildren(
+  MarketingBlogRouteChildren,
+)
+
+interface MarketingPortfolioRouteChildren {
+  MarketingPortfolioSlugRoute: typeof MarketingPortfolioSlugRoute
+}
+
+const MarketingPortfolioRouteChildren: MarketingPortfolioRouteChildren = {
+  MarketingPortfolioSlugRoute: MarketingPortfolioSlugRoute,
+}
+
+const MarketingPortfolioRouteWithChildren =
+  MarketingPortfolioRoute._addFileChildren(MarketingPortfolioRouteChildren)
+
+interface MarketingRouteChildren {
+  MarketingAboutRoute: typeof MarketingAboutRoute
+  MarketingBlogRoute: typeof MarketingBlogRouteWithChildren
+  MarketingContactRoute: typeof MarketingContactRoute
+  MarketingFaqRoute: typeof MarketingFaqRoute
+  MarketingPortfolioRoute: typeof MarketingPortfolioRouteWithChildren
+  MarketingProjectsRoute: typeof MarketingProjectsRoute
+  MarketingServicesRoute: typeof MarketingServicesRoute
+  MarketingIndexRoute: typeof MarketingIndexRoute
+}
+
+const MarketingRouteChildren: MarketingRouteChildren = {
+  MarketingAboutRoute: MarketingAboutRoute,
+  MarketingBlogRoute: MarketingBlogRouteWithChildren,
+  MarketingContactRoute: MarketingContactRoute,
+  MarketingFaqRoute: MarketingFaqRoute,
+  MarketingPortfolioRoute: MarketingPortfolioRouteWithChildren,
+  MarketingProjectsRoute: MarketingProjectsRoute,
+  MarketingServicesRoute: MarketingServicesRoute,
+  MarketingIndexRoute: MarketingIndexRoute,
+}
+
+const MarketingRouteWithChildren = MarketingRoute._addFileChildren(
+  MarketingRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  MarketingRoute: MarketingRoute,
+  MarketingRoute: MarketingRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
