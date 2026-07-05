@@ -13,13 +13,9 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 // @ts-expect-error - no types shipped
 import "@fontsource-variable/inter";
-// @ts-expect-error
 import "@fontsource/space-grotesk/400.css";
-// @ts-expect-error
 import "@fontsource/space-grotesk/500.css";
-// @ts-expect-error
 import "@fontsource/space-grotesk/600.css";
-// @ts-expect-error
 import "@fontsource/space-grotesk/700.css";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
