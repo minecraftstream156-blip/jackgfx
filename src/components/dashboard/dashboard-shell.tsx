@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, FolderKanban, Bell, LogOut, Shield, MessageSquare, Users, Palette, Inbox, FileText, Menu, X } from "lucide-react";
+import { LayoutDashboard, Ticket, Bell, LogOut, Shield, MessageSquare, Users, Palette, HelpCircle, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -33,16 +33,16 @@ export function DashboardShell({ children, admin = false }: { children: React.Re
 
   const clientNav = [
     { to: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-    { to: "/dashboard/projects", label: "Projects", icon: FolderKanban },
+    { to: "/dashboard/tickets", label: "Tickets", icon: Ticket },
     { to: "/dashboard/notifications", label: "Notifications", icon: Bell },
   ];
   const adminNav = [
     { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
-    { to: "/admin/clients", label: "Clients", icon: Users },
-    { to: "/admin/projects", label: "Projects", icon: FolderKanban },
-    { to: "/admin/portfolio", label: "Portfolio", icon: Palette },
-    { to: "/admin/contact", label: "Inquiries", icon: Inbox },
-    { to: "/admin/blog", label: "Blog", icon: FileText },
+    { to: "/admin/tickets", label: "Tickets", icon: Ticket },
+    { to: "/admin/portfolio", label: "Thumbnails", icon: Palette },
+    { to: "/admin/youtube-clients", label: "Creators", icon: Users },
+    { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+    { to: "/admin/clients", label: "Members", icon: Users },
   ];
   const nav = admin ? adminNav : clientNav;
 
