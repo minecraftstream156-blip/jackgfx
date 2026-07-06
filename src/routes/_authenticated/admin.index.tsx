@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
-import { Users, FolderKanban, Inbox, DollarSign } from "lucide-react";
-import { formatMoney } from "@/lib/status-utils";
+import { Ticket, MessageCircle, Users, Palette } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminOverview,
@@ -13,29 +12,26 @@ function AdminOverview() {
   const { data: stats } = useQuery({
     queryKey: ["admin-stats"],
     queryFn: async () => {
-      const [clients, projects, inquiries, invoices] = await Promise.all([
-        supabase.from("user_roles").select("user_id", { count: "exact", head: true }).eq("role", "client"),
-        supabase.from("projects").select("id", { count: "exact", head: true }),
-        supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("is_handled", false),
-        supabase.from("invoices").select("amount_cents,status"),
+      const [ticketsAll, ticketsOpen, creators, thumbs] = await Promise.all([
+        supabase.from("tickets").select("id", { count: "exact", head: true }),
+        supabase.from("tickets").select("id", { count: "exact", head: true }).neq("status", "closed"),
+        supabase.from("youtube_clients").select("id", { count: "exact", head: true }),
+        supabase.from("portfolio_items").select("id", { count: "exact", head: true }),
       ]);
-      const revenue = (invoices.data ?? [])
-        .filter((i: any) => i.status === "paid")
-        .reduce((sum: number, i: any) => sum + (i.amount_cents ?? 0), 0);
       return {
-        clients: clients.count ?? 0,
-        projects: projects.count ?? 0,
-        inquiries: inquiries.count ?? 0,
-        revenue,
+        tickets: ticketsAll.count ?? 0,
+        open: ticketsOpen.count ?? 0,
+        creators: creators.count ?? 0,
+        thumbs: thumbs.count ?? 0,
       };
     },
   });
 
   const items = [
-    { label: "Clients", value: stats?.clients ?? 0, icon: Users, tint: "bg-primary/15 text-primary" },
-    { label: "Active projects", value: stats?.projects ?? 0, icon: FolderKanban, tint: "bg-amber-500/15 text-amber-600" },
-    { label: "New inquiries", value: stats?.inquiries ?? 0, icon: Inbox, tint: "bg-emerald-500/15 text-emerald-600" },
-    { label: "Revenue (paid)", value: formatMoney(stats?.revenue ?? 0), icon: DollarSign, tint: "bg-violet-500/15 text-violet-600" },
+    { label: "Total tickets", value: stats?.tickets ?? 0, icon: Ticket, tint: "bg-primary/15 text-primary" },
+    { label: "Open tickets", value: stats?.open ?? 0, icon: MessageCircle, tint: "bg-amber-500/15 text-amber-600" },
+    { label: "Creators", value: stats?.creators ?? 0, icon: Users, tint: "bg-emerald-500/15 text-emerald-600" },
+    { label: "Thumbnails", value: stats?.thumbs ?? 0, icon: Palette, tint: "bg-violet-500/15 text-violet-600" },
   ];
 
   return (

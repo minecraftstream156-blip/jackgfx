@@ -14,27 +14,25 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as MarketingRouteImport } from './routes/_marketing'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as MarketingIndexRouteImport } from './routes/_marketing.index'
-import { Route as MarketingServicesRouteImport } from './routes/_marketing.services'
-import { Route as MarketingProjectsRouteImport } from './routes/_marketing.projects'
 import { Route as MarketingPortfolioRouteImport } from './routes/_marketing.portfolio'
 import { Route as MarketingFaqRouteImport } from './routes/_marketing.faq'
 import { Route as MarketingContactRouteImport } from './routes/_marketing.contact'
-import { Route as MarketingBlogRouteImport } from './routes/_marketing.blog'
+import { Route as MarketingClientsRouteImport } from './routes/_marketing.clients'
 import { Route as MarketingAboutRouteImport } from './routes/_marketing.about'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
-import { Route as MarketingPortfolioSlugRouteImport } from './routes/_marketing.portfolio.$slug'
-import { Route as MarketingBlogSlugRouteImport } from './routes/_marketing.blog.$slug'
-import { Route as AuthenticatedDashboardProjectsRouteImport } from './routes/_authenticated/dashboard.projects'
+import { Route as AuthenticatedDashboardTicketsRouteImport } from './routes/_authenticated/dashboard.tickets'
 import { Route as AuthenticatedDashboardNotificationsRouteImport } from './routes/_authenticated/dashboard.notifications'
-import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated/admin.projects'
+import { Route as AuthenticatedAdminYoutubeClientsRouteImport } from './routes/_authenticated/admin.youtube-clients'
+import { Route as AuthenticatedAdminTicketsRouteImport } from './routes/_authenticated/admin.tickets'
 import { Route as AuthenticatedAdminPortfolioRouteImport } from './routes/_authenticated/admin.portfolio'
+import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
 import { Route as AuthenticatedAdminContactRouteImport } from './routes/_authenticated/admin.contact'
 import { Route as AuthenticatedAdminClientsRouteImport } from './routes/_authenticated/admin.clients'
-import { Route as AuthenticatedAdminBlogRouteImport } from './routes/_authenticated/admin.blog'
-import { Route as AuthenticatedDashboardProjectsIdRouteImport } from './routes/_authenticated/dashboard.projects.$id'
+import { Route as AuthenticatedDashboardTicketsIdRouteImport } from './routes/_authenticated/dashboard.tickets.$id'
+import { Route as AuthenticatedAdminTicketsIdRouteImport } from './routes/_authenticated/admin.tickets.$id'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -59,16 +57,6 @@ const MarketingIndexRoute = MarketingIndexRouteImport.update({
   path: '/',
   getParentRoute: () => MarketingRoute,
 } as any)
-const MarketingServicesRoute = MarketingServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => MarketingRoute,
-} as any)
-const MarketingProjectsRoute = MarketingProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => MarketingRoute,
-} as any)
 const MarketingPortfolioRoute = MarketingPortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
@@ -84,9 +72,9 @@ const MarketingContactRoute = MarketingContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => MarketingRoute,
 } as any)
-const MarketingBlogRoute = MarketingBlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const MarketingClientsRoute = MarketingClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
   getParentRoute: () => MarketingRoute,
 } as any)
 const MarketingAboutRoute = MarketingAboutRouteImport.update({
@@ -115,20 +103,10 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const MarketingPortfolioSlugRoute = MarketingPortfolioSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => MarketingPortfolioRoute,
-} as any)
-const MarketingBlogSlugRoute = MarketingBlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => MarketingBlogRoute,
-} as any)
-const AuthenticatedDashboardProjectsRoute =
-  AuthenticatedDashboardProjectsRouteImport.update({
-    id: '/projects',
-    path: '/projects',
+const AuthenticatedDashboardTicketsRoute =
+  AuthenticatedDashboardTicketsRouteImport.update({
+    id: '/tickets',
+    path: '/tickets',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardNotificationsRoute =
@@ -137,10 +115,16 @@ const AuthenticatedDashboardNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedAdminProjectsRoute =
-  AuthenticatedAdminProjectsRouteImport.update({
-    id: '/projects',
-    path: '/projects',
+const AuthenticatedAdminYoutubeClientsRoute =
+  AuthenticatedAdminYoutubeClientsRouteImport.update({
+    id: '/youtube-clients',
+    path: '/youtube-clients',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminTicketsRoute =
+  AuthenticatedAdminTicketsRouteImport.update({
+    id: '/tickets',
+    path: '/tickets',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminPortfolioRoute =
@@ -149,6 +133,11 @@ const AuthenticatedAdminPortfolioRoute =
     path: '/portfolio',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminFaqsRoute = AuthenticatedAdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminContactRoute =
   AuthenticatedAdminContactRouteImport.update({
     id: '/contact',
@@ -161,16 +150,17 @@ const AuthenticatedAdminClientsRoute =
     path: '/clients',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminBlogRoute = AuthenticatedAdminBlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedDashboardProjectsIdRoute =
-  AuthenticatedDashboardProjectsIdRouteImport.update({
+const AuthenticatedDashboardTicketsIdRoute =
+  AuthenticatedDashboardTicketsIdRouteImport.update({
     id: '/$id',
     path: '/$id',
-    getParentRoute: () => AuthenticatedDashboardProjectsRoute,
+    getParentRoute: () => AuthenticatedDashboardTicketsRoute,
+  } as any)
+const AuthenticatedAdminTicketsIdRoute =
+  AuthenticatedAdminTicketsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAdminTicketsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -180,48 +170,44 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/about': typeof MarketingAboutRoute
-  '/blog': typeof MarketingBlogRouteWithChildren
+  '/clients': typeof MarketingClientsRoute
   '/contact': typeof MarketingContactRoute
   '/faq': typeof MarketingFaqRoute
-  '/portfolio': typeof MarketingPortfolioRouteWithChildren
-  '/projects': typeof MarketingProjectsRoute
-  '/services': typeof MarketingServicesRoute
-  '/admin/blog': typeof AuthenticatedAdminBlogRoute
+  '/portfolio': typeof MarketingPortfolioRoute
   '/admin/clients': typeof AuthenticatedAdminClientsRoute
   '/admin/contact': typeof AuthenticatedAdminContactRoute
+  '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
-  '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
+  '/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
-  '/dashboard/projects': typeof AuthenticatedDashboardProjectsRouteWithChildren
-  '/blog/$slug': typeof MarketingBlogSlugRoute
-  '/portfolio/$slug': typeof MarketingPortfolioSlugRoute
+  '/dashboard/tickets': typeof AuthenticatedDashboardTicketsRouteWithChildren
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
-  '/dashboard/projects/$id': typeof AuthenticatedDashboardProjectsIdRoute
+  '/admin/tickets/$id': typeof AuthenticatedAdminTicketsIdRoute
+  '/dashboard/tickets/$id': typeof AuthenticatedDashboardTicketsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof MarketingIndexRoute
   '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof MarketingAboutRoute
-  '/blog': typeof MarketingBlogRouteWithChildren
+  '/clients': typeof MarketingClientsRoute
   '/contact': typeof MarketingContactRoute
   '/faq': typeof MarketingFaqRoute
-  '/portfolio': typeof MarketingPortfolioRouteWithChildren
-  '/projects': typeof MarketingProjectsRoute
-  '/services': typeof MarketingServicesRoute
-  '/admin/blog': typeof AuthenticatedAdminBlogRoute
+  '/portfolio': typeof MarketingPortfolioRoute
   '/admin/clients': typeof AuthenticatedAdminClientsRoute
   '/admin/contact': typeof AuthenticatedAdminContactRoute
+  '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
-  '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
+  '/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
-  '/dashboard/projects': typeof AuthenticatedDashboardProjectsRouteWithChildren
-  '/blog/$slug': typeof MarketingBlogSlugRoute
-  '/portfolio/$slug': typeof MarketingPortfolioSlugRoute
+  '/dashboard/tickets': typeof AuthenticatedDashboardTicketsRouteWithChildren
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
-  '/dashboard/projects/$id': typeof AuthenticatedDashboardProjectsIdRoute
+  '/admin/tickets/$id': typeof AuthenticatedAdminTicketsIdRoute
+  '/dashboard/tickets/$id': typeof AuthenticatedDashboardTicketsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -232,25 +218,23 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_marketing/about': typeof MarketingAboutRoute
-  '/_marketing/blog': typeof MarketingBlogRouteWithChildren
+  '/_marketing/clients': typeof MarketingClientsRoute
   '/_marketing/contact': typeof MarketingContactRoute
   '/_marketing/faq': typeof MarketingFaqRoute
-  '/_marketing/portfolio': typeof MarketingPortfolioRouteWithChildren
-  '/_marketing/projects': typeof MarketingProjectsRoute
-  '/_marketing/services': typeof MarketingServicesRoute
+  '/_marketing/portfolio': typeof MarketingPortfolioRoute
   '/_marketing/': typeof MarketingIndexRoute
-  '/_authenticated/admin/blog': typeof AuthenticatedAdminBlogRoute
   '/_authenticated/admin/clients': typeof AuthenticatedAdminClientsRoute
   '/_authenticated/admin/contact': typeof AuthenticatedAdminContactRoute
+  '/_authenticated/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/_authenticated/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
-  '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/_authenticated/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
+  '/_authenticated/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
   '/_authenticated/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
-  '/_authenticated/dashboard/projects': typeof AuthenticatedDashboardProjectsRouteWithChildren
-  '/_marketing/blog/$slug': typeof MarketingBlogSlugRoute
-  '/_marketing/portfolio/$slug': typeof MarketingPortfolioSlugRoute
+  '/_authenticated/dashboard/tickets': typeof AuthenticatedDashboardTicketsRouteWithChildren
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
-  '/_authenticated/dashboard/projects/$id': typeof AuthenticatedDashboardProjectsIdRoute
+  '/_authenticated/admin/tickets/$id': typeof AuthenticatedAdminTicketsIdRoute
+  '/_authenticated/dashboard/tickets/$id': typeof AuthenticatedDashboardTicketsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -261,48 +245,44 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/about'
-    | '/blog'
+    | '/clients'
     | '/contact'
     | '/faq'
     | '/portfolio'
-    | '/projects'
-    | '/services'
-    | '/admin/blog'
     | '/admin/clients'
     | '/admin/contact'
+    | '/admin/faqs'
     | '/admin/portfolio'
-    | '/admin/projects'
+    | '/admin/tickets'
+    | '/admin/youtube-clients'
     | '/dashboard/notifications'
-    | '/dashboard/projects'
-    | '/blog/$slug'
-    | '/portfolio/$slug'
+    | '/dashboard/tickets'
     | '/admin/'
     | '/dashboard/'
-    | '/dashboard/projects/$id'
+    | '/admin/tickets/$id'
+    | '/dashboard/tickets/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/sitemap.xml'
     | '/about'
-    | '/blog'
+    | '/clients'
     | '/contact'
     | '/faq'
     | '/portfolio'
-    | '/projects'
-    | '/services'
-    | '/admin/blog'
     | '/admin/clients'
     | '/admin/contact'
+    | '/admin/faqs'
     | '/admin/portfolio'
-    | '/admin/projects'
+    | '/admin/tickets'
+    | '/admin/youtube-clients'
     | '/dashboard/notifications'
-    | '/dashboard/projects'
-    | '/blog/$slug'
-    | '/portfolio/$slug'
+    | '/dashboard/tickets'
     | '/admin'
     | '/dashboard'
-    | '/dashboard/projects/$id'
+    | '/admin/tickets/$id'
+    | '/dashboard/tickets/$id'
   id:
     | '__root__'
     | '/_authenticated'
@@ -312,25 +292,23 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/_marketing/about'
-    | '/_marketing/blog'
+    | '/_marketing/clients'
     | '/_marketing/contact'
     | '/_marketing/faq'
     | '/_marketing/portfolio'
-    | '/_marketing/projects'
-    | '/_marketing/services'
     | '/_marketing/'
-    | '/_authenticated/admin/blog'
     | '/_authenticated/admin/clients'
     | '/_authenticated/admin/contact'
+    | '/_authenticated/admin/faqs'
     | '/_authenticated/admin/portfolio'
-    | '/_authenticated/admin/projects'
+    | '/_authenticated/admin/tickets'
+    | '/_authenticated/admin/youtube-clients'
     | '/_authenticated/dashboard/notifications'
-    | '/_authenticated/dashboard/projects'
-    | '/_marketing/blog/$slug'
-    | '/_marketing/portfolio/$slug'
+    | '/_authenticated/dashboard/tickets'
     | '/_authenticated/admin/'
     | '/_authenticated/dashboard/'
-    | '/_authenticated/dashboard/projects/$id'
+    | '/_authenticated/admin/tickets/$id'
+    | '/_authenticated/dashboard/tickets/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -377,20 +355,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingIndexRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/services': {
-      id: '/_marketing/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof MarketingServicesRouteImport
-      parentRoute: typeof MarketingRoute
-    }
-    '/_marketing/projects': {
-      id: '/_marketing/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof MarketingProjectsRouteImport
-      parentRoute: typeof MarketingRoute
-    }
     '/_marketing/portfolio': {
       id: '/_marketing/portfolio'
       path: '/portfolio'
@@ -412,11 +376,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingContactRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/blog': {
-      id: '/_marketing/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof MarketingBlogRouteImport
+    '/_marketing/clients': {
+      id: '/_marketing/clients'
+      path: '/clients'
+      fullPath: '/clients'
+      preLoaderRoute: typeof MarketingClientsRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/_marketing/about': {
@@ -454,25 +418,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_marketing/portfolio/$slug': {
-      id: '/_marketing/portfolio/$slug'
-      path: '/$slug'
-      fullPath: '/portfolio/$slug'
-      preLoaderRoute: typeof MarketingPortfolioSlugRouteImport
-      parentRoute: typeof MarketingPortfolioRoute
-    }
-    '/_marketing/blog/$slug': {
-      id: '/_marketing/blog/$slug'
-      path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof MarketingBlogSlugRouteImport
-      parentRoute: typeof MarketingBlogRoute
-    }
-    '/_authenticated/dashboard/projects': {
-      id: '/_authenticated/dashboard/projects'
-      path: '/projects'
-      fullPath: '/dashboard/projects'
-      preLoaderRoute: typeof AuthenticatedDashboardProjectsRouteImport
+    '/_authenticated/dashboard/tickets': {
+      id: '/_authenticated/dashboard/tickets'
+      path: '/tickets'
+      fullPath: '/dashboard/tickets'
+      preLoaderRoute: typeof AuthenticatedDashboardTicketsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/notifications': {
@@ -482,11 +432,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardNotificationsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/_authenticated/admin/projects': {
-      id: '/_authenticated/admin/projects'
-      path: '/projects'
-      fullPath: '/admin/projects'
-      preLoaderRoute: typeof AuthenticatedAdminProjectsRouteImport
+    '/_authenticated/admin/youtube-clients': {
+      id: '/_authenticated/admin/youtube-clients'
+      path: '/youtube-clients'
+      fullPath: '/admin/youtube-clients'
+      preLoaderRoute: typeof AuthenticatedAdminYoutubeClientsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/tickets': {
+      id: '/_authenticated/admin/tickets'
+      path: '/tickets'
+      fullPath: '/admin/tickets'
+      preLoaderRoute: typeof AuthenticatedAdminTicketsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/portfolio': {
@@ -494,6 +451,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/admin/portfolio'
       preLoaderRoute: typeof AuthenticatedAdminPortfolioRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/faqs': {
+      id: '/_authenticated/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AuthenticatedAdminFaqsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/contact': {
@@ -510,62 +474,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminClientsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/blog': {
-      id: '/_authenticated/admin/blog'
-      path: '/blog'
-      fullPath: '/admin/blog'
-      preLoaderRoute: typeof AuthenticatedAdminBlogRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/dashboard/projects/$id': {
-      id: '/_authenticated/dashboard/projects/$id'
+    '/_authenticated/dashboard/tickets/$id': {
+      id: '/_authenticated/dashboard/tickets/$id'
       path: '/$id'
-      fullPath: '/dashboard/projects/$id'
-      preLoaderRoute: typeof AuthenticatedDashboardProjectsIdRouteImport
-      parentRoute: typeof AuthenticatedDashboardProjectsRoute
+      fullPath: '/dashboard/tickets/$id'
+      preLoaderRoute: typeof AuthenticatedDashboardTicketsIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardTicketsRoute
+    }
+    '/_authenticated/admin/tickets/$id': {
+      id: '/_authenticated/admin/tickets/$id'
+      path: '/$id'
+      fullPath: '/admin/tickets/$id'
+      preLoaderRoute: typeof AuthenticatedAdminTicketsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminTicketsRoute
     }
   }
 }
 
+interface AuthenticatedAdminTicketsRouteChildren {
+  AuthenticatedAdminTicketsIdRoute: typeof AuthenticatedAdminTicketsIdRoute
+}
+
+const AuthenticatedAdminTicketsRouteChildren: AuthenticatedAdminTicketsRouteChildren =
+  {
+    AuthenticatedAdminTicketsIdRoute: AuthenticatedAdminTicketsIdRoute,
+  }
+
+const AuthenticatedAdminTicketsRouteWithChildren =
+  AuthenticatedAdminTicketsRoute._addFileChildren(
+    AuthenticatedAdminTicketsRouteChildren,
+  )
+
 interface AuthenticatedAdminRouteChildren {
-  AuthenticatedAdminBlogRoute: typeof AuthenticatedAdminBlogRoute
   AuthenticatedAdminClientsRoute: typeof AuthenticatedAdminClientsRoute
   AuthenticatedAdminContactRoute: typeof AuthenticatedAdminContactRoute
+  AuthenticatedAdminFaqsRoute: typeof AuthenticatedAdminFaqsRoute
   AuthenticatedAdminPortfolioRoute: typeof AuthenticatedAdminPortfolioRoute
-  AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRoute
+  AuthenticatedAdminTicketsRoute: typeof AuthenticatedAdminTicketsRouteWithChildren
+  AuthenticatedAdminYoutubeClientsRoute: typeof AuthenticatedAdminYoutubeClientsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
-  AuthenticatedAdminBlogRoute: AuthenticatedAdminBlogRoute,
   AuthenticatedAdminClientsRoute: AuthenticatedAdminClientsRoute,
   AuthenticatedAdminContactRoute: AuthenticatedAdminContactRoute,
+  AuthenticatedAdminFaqsRoute: AuthenticatedAdminFaqsRoute,
   AuthenticatedAdminPortfolioRoute: AuthenticatedAdminPortfolioRoute,
-  AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRoute,
+  AuthenticatedAdminTicketsRoute: AuthenticatedAdminTicketsRouteWithChildren,
+  AuthenticatedAdminYoutubeClientsRoute: AuthenticatedAdminYoutubeClientsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
   AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
-interface AuthenticatedDashboardProjectsRouteChildren {
-  AuthenticatedDashboardProjectsIdRoute: typeof AuthenticatedDashboardProjectsIdRoute
+interface AuthenticatedDashboardTicketsRouteChildren {
+  AuthenticatedDashboardTicketsIdRoute: typeof AuthenticatedDashboardTicketsIdRoute
 }
 
-const AuthenticatedDashboardProjectsRouteChildren: AuthenticatedDashboardProjectsRouteChildren =
+const AuthenticatedDashboardTicketsRouteChildren: AuthenticatedDashboardTicketsRouteChildren =
   {
-    AuthenticatedDashboardProjectsIdRoute:
-      AuthenticatedDashboardProjectsIdRoute,
+    AuthenticatedDashboardTicketsIdRoute: AuthenticatedDashboardTicketsIdRoute,
   }
 
-const AuthenticatedDashboardProjectsRouteWithChildren =
-  AuthenticatedDashboardProjectsRoute._addFileChildren(
-    AuthenticatedDashboardProjectsRouteChildren,
+const AuthenticatedDashboardTicketsRouteWithChildren =
+  AuthenticatedDashboardTicketsRoute._addFileChildren(
+    AuthenticatedDashboardTicketsRouteChildren,
   )
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardNotificationsRoute: typeof AuthenticatedDashboardNotificationsRoute
-  AuthenticatedDashboardProjectsRoute: typeof AuthenticatedDashboardProjectsRouteWithChildren
+  AuthenticatedDashboardTicketsRoute: typeof AuthenticatedDashboardTicketsRouteWithChildren
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
 }
 
@@ -573,8 +552,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardNotificationsRoute:
       AuthenticatedDashboardNotificationsRoute,
-    AuthenticatedDashboardProjectsRoute:
-      AuthenticatedDashboardProjectsRouteWithChildren,
+    AuthenticatedDashboardTicketsRoute:
+      AuthenticatedDashboardTicketsRouteWithChildren,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   }
 
@@ -596,48 +575,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface MarketingBlogRouteChildren {
-  MarketingBlogSlugRoute: typeof MarketingBlogSlugRoute
-}
-
-const MarketingBlogRouteChildren: MarketingBlogRouteChildren = {
-  MarketingBlogSlugRoute: MarketingBlogSlugRoute,
-}
-
-const MarketingBlogRouteWithChildren = MarketingBlogRoute._addFileChildren(
-  MarketingBlogRouteChildren,
-)
-
-interface MarketingPortfolioRouteChildren {
-  MarketingPortfolioSlugRoute: typeof MarketingPortfolioSlugRoute
-}
-
-const MarketingPortfolioRouteChildren: MarketingPortfolioRouteChildren = {
-  MarketingPortfolioSlugRoute: MarketingPortfolioSlugRoute,
-}
-
-const MarketingPortfolioRouteWithChildren =
-  MarketingPortfolioRoute._addFileChildren(MarketingPortfolioRouteChildren)
-
 interface MarketingRouteChildren {
   MarketingAboutRoute: typeof MarketingAboutRoute
-  MarketingBlogRoute: typeof MarketingBlogRouteWithChildren
+  MarketingClientsRoute: typeof MarketingClientsRoute
   MarketingContactRoute: typeof MarketingContactRoute
   MarketingFaqRoute: typeof MarketingFaqRoute
-  MarketingPortfolioRoute: typeof MarketingPortfolioRouteWithChildren
-  MarketingProjectsRoute: typeof MarketingProjectsRoute
-  MarketingServicesRoute: typeof MarketingServicesRoute
+  MarketingPortfolioRoute: typeof MarketingPortfolioRoute
   MarketingIndexRoute: typeof MarketingIndexRoute
 }
 
 const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingAboutRoute: MarketingAboutRoute,
-  MarketingBlogRoute: MarketingBlogRouteWithChildren,
+  MarketingClientsRoute: MarketingClientsRoute,
   MarketingContactRoute: MarketingContactRoute,
   MarketingFaqRoute: MarketingFaqRoute,
-  MarketingPortfolioRoute: MarketingPortfolioRouteWithChildren,
-  MarketingProjectsRoute: MarketingProjectsRoute,
-  MarketingServicesRoute: MarketingServicesRoute,
+  MarketingPortfolioRoute: MarketingPortfolioRoute,
   MarketingIndexRoute: MarketingIndexRoute,
 }
 
@@ -654,13 +606,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

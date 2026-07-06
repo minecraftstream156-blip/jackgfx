@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { PORTFOLIO, BLOG } from "@/lib/site-data";
 
 const BASE_URL = "";
 
@@ -11,14 +10,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about" },
-          { path: "/services" },
           { path: "/portfolio" },
-          { path: "/projects" },
-          { path: "/blog" },
-          { path: "/contact" },
+          { path: "/clients" },
           { path: "/faq" },
-          ...PORTFOLIO.map((p) => ({ path: `/portfolio/${p.slug}` })),
-          ...BLOG.map((b) => ({ path: `/blog/${b.slug}` })),
+          { path: "/contact" },
         ];
         const urls = entries
           .map(
@@ -28,10 +23,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           .join("\n");
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
         return new Response(xml, {
-          headers: {
-            "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
-          },
+          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
         });
       },
     },
