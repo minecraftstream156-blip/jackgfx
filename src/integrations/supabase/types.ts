@@ -464,6 +464,74 @@ export type Database = {
         }
         Relationships: []
       }
+      ticket_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          sender_id: string
+          ticket_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          sender_id: string
+          ticket_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tickets: {
+        Row: {
+          brief: string
+          budget: string | null
+          created_at: string
+          id: string
+          quoted_price: string | null
+          status: Database["public"]["Enums"]["ticket_status"]
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          brief: string
+          budget?: string | null
+          created_at?: string
+          id?: string
+          quoted_price?: string | null
+          status?: Database["public"]["Enums"]["ticket_status"]
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          brief?: string
+          budget?: string | null
+          created_at?: string
+          id?: string
+          quoted_price?: string | null
+          status?: Database["public"]["Enums"]["ticket_status"]
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -482,6 +550,45 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      youtube_clients: {
+        Row: {
+          avatar_url: string | null
+          channel_url: string | null
+          created_at: string
+          featured: boolean
+          handle: string | null
+          id: string
+          name: string
+          sort_order: number
+          subscribers: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          channel_url?: string | null
+          created_at?: string
+          featured?: boolean
+          handle?: string | null
+          id?: string
+          name: string
+          sort_order?: number
+          subscribers?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          channel_url?: string | null
+          created_at?: string
+          featured?: boolean
+          handle?: string | null
+          id?: string
+          name?: string
+          sort_order?: number
+          subscribers?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -507,6 +614,7 @@ export type Database = {
         | "in_progress"
         | "review"
         | "completed"
+      ticket_status: "open" | "quoted" | "accepted" | "in_progress" | "closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -643,6 +751,7 @@ export const Constants = {
         "review",
         "completed",
       ],
+      ticket_status: ["open", "quoted", "accepted", "in_progress", "closed"],
     },
   },
 } as const
