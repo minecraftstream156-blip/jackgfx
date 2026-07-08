@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { STATS, PROCESS, SITE } from "@/lib/site-data";
 import { AnimatedCounter } from "@/components/marketing/animated-counter";
 import { supabase } from "@/integrations/supabase/client";
-import hero from "@/assets/hero.jpg";
+import bannerAsset from "@/assets/jackog-banner.png.asset.json";
 
 export const Route = createFileRoute("/_marketing/")({
   head: () => ({
@@ -74,10 +74,10 @@ function Home() {
           <div className="relative mx-auto mt-16 max-w-5xl">
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 rounded-[2rem] bg-gradient-primary opacity-30 blur-3xl" />
             <img
-              src={hero}
-              alt="JackOG GFX Minecraft thumbnail composition"
+              src={bannerAsset.url}
+              alt="JackOG GFX — Thumbnail Agency"
               width={1600}
-              height={1200}
+              height={900}
               className="relative rounded-[1.5rem] border border-border shadow-glow"
             />
           </div>
