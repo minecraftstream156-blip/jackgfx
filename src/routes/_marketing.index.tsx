@@ -85,8 +85,10 @@ function Home() {
       </section>
 
       {/* FEATURED THUMBNAILS */}
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-primary/30 blur-[120px]" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-accent/25 blur-[120px]" />
+        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">The Work</p>
             <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Featured thumbnails</h2>
@@ -96,6 +98,7 @@ function Home() {
             <Link to="/portfolio">View full portfolio <ArrowRight className="ml-1 h-4 w-4" /></Link>
           </Button>
         </div>
+        <div className="relative">
         {thumbs.length === 0 ? (
           <Card className="mt-12 p-12 text-center text-muted-foreground shadow-card">
             No thumbnails yet — add some from the admin panel.
@@ -119,6 +122,7 @@ function Home() {
             ))}
           </div>
         )}
+        </div>
       </section>
 
       {/* PROCESS */}
@@ -145,8 +149,10 @@ function Home() {
       </section>
 
       {/* CLIENTS */}
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+      <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-accent/25 blur-[130px]" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-primary/30 blur-[130px]" />
+        <div className="relative mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Clients</p>
           <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Trusted by creators.</h2>
           <p className="mt-3 text-muted-foreground">Real Minecraft YouTubers who grew their channels with JackOG thumbnails.</p>
