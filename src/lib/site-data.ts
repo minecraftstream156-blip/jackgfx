@@ -3,14 +3,13 @@ export const SITE = {
   tagline: "Thumbnails engineered for clicks",
   description:
     "A specialist Minecraft thumbnail studio. Bold characters, cinematic light, high-CTR compositions — built for creators who ship.",
-  email: "hello@jackog.gfx",
-  discord: "https://discord.gg/your-invite",
-  twitter: "https://twitter.com/",
-  youtube: "https://youtube.com/",
+  email: "durgeshgamingofficial@gmail.com",
+  discordHandle: "goatjackog",
+  discord: "https://discord.com/users/goatjackog",
+  crafted: "Crafted By JackOG_",
   socials: {
-    twitter: "https://twitter.com/",
+    discord: "https://discord.com/users/goatjackog",
     instagram: "https://instagram.com/",
-    discord: "https://discord.gg/your-invite",
     youtube: "https://youtube.com/",
   },
 };

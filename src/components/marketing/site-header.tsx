@@ -5,6 +5,7 @@ import { NAV, SITE } from "@/lib/site-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
+import logoAsset from "@/assets/jackog-logo.png.asset.json";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,9 +35,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2 group" aria-label={SITE.name}>
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground font-display font-bold shadow-elegant">
-            J
-          </span>
+          <img src={logoAsset.url} alt={SITE.name} className="h-9 w-9 rounded-lg shadow-glow" />
           <span className="font-display text-lg font-semibold tracking-tight">{SITE.name}</span>
         </Link>
         <nav className="hidden lg:flex items-center gap-1">

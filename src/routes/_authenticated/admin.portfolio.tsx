@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Upload, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/portfolio")({
   component: AdminPortfolio,
@@ -19,6 +19,30 @@ function AdminPortfolio() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ title: "", slug: "", category: "", description: "", cover_image: "", client_name: "" });
+  const [uploading, setUploading] = useState(false);
+
+  const onFile = async (file: File | null) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop() || "png";
+      const path = `${crypto.randomUUID()}.${ext}`;
+      const { error: upErr } = await supabase.storage.from("portfolio-media").upload(path, file, {
+        contentType: file.type,
+        upsert: false,
+      });
+      if (upErr) throw upErr;
+      // Long-lived signed URL (10 years) since bucket is private
+      const { data, error } = await supabase.storage.from("portfolio-media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+      if (error) throw error;
+      setForm((f) => ({ ...f, cover_image: data.signedUrl }));
+      toast.success("Image uploaded");
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const { data = [] } = useQuery({
     queryKey: ["admin-portfolio"],
@@ -70,7 +94,25 @@ function AdminPortfolio() {
               <div className="grid gap-2"><Label>Slug (optional)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></div>
               <div className="grid gap-2"><Label>Category</Label><Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Brand Identity, Product, Motion…" /></div>
               <div className="grid gap-2"><Label>Client name</Label><Input value={form.client_name} onChange={(e) => setForm({ ...form, client_name: e.target.value })} /></div>
-              <div className="grid gap-2"><Label>Cover image URL</Label><Input value={form.cover_image} onChange={(e) => setForm({ ...form, cover_image: e.target.value })} /></div>
+              <div className="grid gap-2">
+                <Label>Thumbnail image</Label>
+                {form.cover_image ? (
+                  <div className="overflow-hidden rounded-lg border border-border">
+                    <img src={form.cover_image} alt="preview" className="aspect-video w-full object-cover" />
+                  </div>
+                ) : null}
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 px-4 py-6 text-sm text-muted-foreground hover:bg-muted/50">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                  <span>{uploading ? "Uploading…" : form.cover_image ? "Replace image" : "Upload image (PNG/JPG)"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => onFile(e.target.files?.[0] ?? null)}
+                    disabled={uploading}
+                  />
+                </label>
+              </div>
               <div className="grid gap-2"><Label>Description</Label><Textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
             </div>
             <DialogFooter><Button onClick={() => create.mutate()} disabled={!form.title || !form.category || create.isPending}>Create</Button></DialogFooter>
