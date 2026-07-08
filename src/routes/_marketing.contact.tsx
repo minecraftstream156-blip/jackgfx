@@ -47,10 +47,10 @@ function Contact() {
           <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#5865F2]/15 text-[#5865F2]"><DiscordIcon className="h-7 w-7" /></div>
           <div>
             <h2 className="font-display text-xl font-semibold">Discord</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Fastest replies. Join the server and DM me.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Fastest replies. DM me on Discord — <span className="font-mono text-foreground">{SITE.discordHandle}</span></p>
           </div>
           <Button asChild className="rounded-full bg-[#5865F2] text-white hover:bg-[#4752c4]">
-            <a href={SITE.discord} target="_blank" rel="noreferrer">Join Discord <ArrowUpRight className="ml-1 h-4 w-4" /></a>
+            <a href={SITE.discord} target="_blank" rel="noreferrer">@{SITE.discordHandle} <ArrowUpRight className="ml-1 h-4 w-4" /></a>
           </Button>
         </Card>
 
