@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Ticket, Bell, LogOut, Shield, MessageSquare, Users, Palette, HelpCircle, Menu, X } from "lucide-react";
+import { LayoutDashboard, Ticket, Bell, LogOut, Shield, MessageSquare, Users, Palette, HelpCircle, Menu, X, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -41,6 +41,7 @@ export function DashboardShell({ children, admin = false }: { children: React.Re
     { to: "/admin/tickets", label: "Tickets", icon: Ticket },
     { to: "/admin/portfolio", label: "Thumbnails", icon: Palette },
     { to: "/admin/youtube-clients", label: "Creators", icon: Users },
+    { to: "/admin/site-stats", label: "Site stats", icon: BarChart3 },
     { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
     { to: "/admin/clients", label: "Members", icon: Users },
   ];
