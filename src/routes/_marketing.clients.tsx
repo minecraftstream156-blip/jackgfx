@@ -6,9 +6,9 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/_marketing/clients")({
   head: () => ({
     meta: [
-      { title: "Clients — JackOG GFX" },
-      { name: "description", content: "Minecraft YouTubers and creators trusting JackOG GFX for their thumbnails." },
-      { property: "og:title", content: "Clients — JackOG GFX" },
+      { title: "Clients — Jack GFX" },
+      { name: "description", content: "Minecraft YouTubers and creators trusting Jack GFX for their thumbnails." },
+      { property: "og:title", content: "Clients — Jack GFX" },
       { property: "og:description", content: "Creators we work with." },
     ],
   }),
@@ -33,7 +33,7 @@ function Clients() {
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Clients</p>
         <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Trusted by creators</h1>
-        <p className="mt-4 text-muted-foreground">Real Minecraft creators who grew their channels with JackOG thumbnails.</p>
+        <p className="mt-4 text-muted-foreground">Real Minecraft creators who grew their channels with Jack GFX thumbnails.</p>
       </div>
 
       {isLoading ? (

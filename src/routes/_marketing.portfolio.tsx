@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_marketing/portfolio")({
   head: () => ({
     meta: [
-      { title: "Thumbnails — JackOG GFX" },
-      { name: "description", content: "Minecraft thumbnails crafted by JackOG GFX for top YouTube creators." },
-      { property: "og:title", content: "Thumbnails — JackOG GFX" },
+      { title: "Thumbnails — Jack GFX" },
+      { name: "description", content: "Minecraft thumbnails crafted by Jack GFX for top YouTube creators." },
+      { property: "og:title", content: "Thumbnails — Jack GFX" },
       { property: "og:description", content: "Selected thumbnail work." },
     ],
   }),

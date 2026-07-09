@@ -50,7 +50,7 @@
 }
 
 :root {
-  /* JackOG GFX — Deep black + electric blue */
+  /* Jack GFX — Deep black + electric blue */
   --radius: 1rem;
   --background: oklch(0.09 0.02 250);
   --foreground: oklch(0.98 0.01 220);

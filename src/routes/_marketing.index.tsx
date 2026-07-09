@@ -11,9 +11,9 @@ import bannerAsset from "@/assets/jackog-banner.png.asset.json";
 export const Route = createFileRoute("/_marketing/")({
   head: () => ({
     meta: [
-      { title: "JackOG GFX — Minecraft thumbnails engineered for clicks" },
+      { title: "Jack GFX — Minecraft thumbnails engineered for clicks" },
       { name: "description", content: "A specialist Minecraft thumbnail studio for YouTubers. Bold characters, cinematic light, high-CTR compositions." },
-      { property: "og:title", content: "JackOG GFX — Minecraft thumbnails engineered for clicks" },
+      { property: "og:title", content: "Jack GFX — Minecraft thumbnails engineered for clicks" },
       { property: "og:description", content: "Thumbnails that make creators unmissable." },
     ],
   }),
@@ -75,7 +75,7 @@ function Home() {
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 rounded-[2rem] bg-gradient-primary opacity-30 blur-3xl" />
             <img
               src={bannerAsset.url}
-              alt="JackOG GFX — Thumbnail Agency"
+              alt="Jack GFX — Thumbnail Agency"
               width={1600}
               height={900}
               className="relative rounded-[1.5rem] border border-border shadow-glow"
@@ -155,7 +155,7 @@ function Home() {
         <div className="relative mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Clients</p>
           <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Trusted by creators.</h2>
-          <p className="mt-3 text-muted-foreground">Real Minecraft YouTubers who grew their channels with JackOG thumbnails.</p>
+          <p className="mt-3 text-muted-foreground">Real Minecraft YouTubers who grew their channels with Jack GFX thumbnails.</p>
         </div>
         {clients.length === 0 ? (
           <Card className="mt-12 p-12 text-center text-muted-foreground shadow-card">Add creators from the admin panel to feature them here.</Card>

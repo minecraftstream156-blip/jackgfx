@@ -9,9 +9,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_marketing/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — JackOG GFX" },
+      { title: "Contact — Jack GFX" },
       { name: "description", content: "Reach out on Discord, drop an email, or open a ticket to order a Minecraft thumbnail." },
-      { property: "og:title", content: "Contact — JackOG GFX" },
+      { property: "og:title", content: "Contact — Jack GFX" },
       { property: "og:description", content: "Open a ticket to order a thumbnail." },
     ],
   }),
