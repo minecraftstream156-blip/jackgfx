@@ -7,9 +7,9 @@ import { ArrowUpRight } from "lucide-react";
 export const Route = createFileRoute("/_marketing/about")({
   head: () => ({
     meta: [
-      { title: "About — JackOG GFX" },
-      { name: "description", content: "A small studio with a big bar. Learn how JackOG GFX partners with ambitious teams." },
-      { property: "og:title", content: "About — JackOG GFX" },
+      { title: "About — Jack GFX" },
+      { name: "description", content: "A small studio with a big bar. Learn how Jack GFX partners with ambitious teams." },
+      { property: "og:title", content: "About — Jack GFX" },
       { property: "og:description", content: "A small studio with a big bar." },
     ],
   }),

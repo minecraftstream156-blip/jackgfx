@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, ArrowRight, Ticket, MessageSquare, Zap, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { STATS, PROCESS, SITE } from "@/lib/site-data";
+import { PROCESS, SITE } from "@/lib/site-data";
 import { AnimatedCounter } from "@/components/marketing/animated-counter";
 import { supabase } from "@/integrations/supabase/client";
 import bannerAsset from "@/assets/jackog-banner.png.asset.json";
@@ -11,9 +11,9 @@ import bannerAsset from "@/assets/jackog-banner.png.asset.json";
 export const Route = createFileRoute("/_marketing/")({
   head: () => ({
     meta: [
-      { title: "JackOG GFX — Minecraft thumbnails engineered for clicks" },
+      { title: "Jack GFX — Minecraft thumbnails engineered for clicks" },
       { name: "description", content: "A specialist Minecraft thumbnail studio for YouTubers. Bold characters, cinematic light, high-CTR compositions." },
-      { property: "og:title", content: "JackOG GFX — Minecraft thumbnails engineered for clicks" },
+      { property: "og:title", content: "Jack GFX — Minecraft thumbnails engineered for clicks" },
       { property: "og:description", content: "Thumbnails that make creators unmissable." },
     ],
   }),
@@ -26,7 +26,7 @@ function Home() {
     queryFn: async () => {
       const { data } = await supabase
         .from("portfolio_items")
-        .select("id,title,category,cover_image")
+        .select("id,cover_image")
         .eq("is_published", true)
         .order("is_featured", { ascending: false })
         .order("created_at", { ascending: false })
@@ -43,6 +43,16 @@ function Home() {
         .order("featured", { ascending: false })
         .order("sort_order")
         .limit(8);
+      return data ?? [];
+    },
+  });
+  const { data: stats = [] } = useQuery({
+    queryKey: ["site-stats"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("site_stats")
+        .select("id,label,value,suffix,sort_order")
+        .order("sort_order");
       return data ?? [];
     },
   });
@@ -75,7 +85,7 @@ function Home() {
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 rounded-[2rem] bg-gradient-primary opacity-30 blur-3xl" />
             <img
               src={bannerAsset.url}
-              alt="JackOG GFX — Thumbnail Agency"
+              alt="Jack GFX — Thumbnail Agency"
               width={1600}
               height={900}
               className="relative rounded-[1.5rem] border border-border shadow-glow"
@@ -106,17 +116,11 @@ function Home() {
         ) : (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {thumbs.map((t: any) => (
-              <div key={t.id} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all hover:-translate-y-1 hover:shadow-glow">
-                <div className="aspect-video overflow-hidden bg-muted">
+              <div key={t.id} className="glow-border group overflow-hidden rounded-2xl bg-card transition-transform hover:-translate-y-1">
+                <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted">
                   {t.cover_image && (
-                    <img src={t.cover_image} alt={t.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={t.cover_image} alt="Thumbnail" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   )}
-                </div>
-                <div className="flex items-center justify-between p-4">
-                  <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{t.category || "Thumbnail"}</div>
-                    <div className="mt-0.5 truncate font-display text-base font-semibold">{t.title}</div>
-                  </div>
                 </div>
               </div>
             ))}
@@ -155,20 +159,22 @@ function Home() {
         <div className="relative mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Clients</p>
           <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Trusted by creators.</h2>
-          <p className="mt-3 text-muted-foreground">Real Minecraft YouTubers who grew their channels with JackOG thumbnails.</p>
+          <p className="mt-3 text-muted-foreground">Real Minecraft YouTubers who grew their channels with Jack GFX thumbnails.</p>
         </div>
         {clients.length === 0 ? (
           <Card className="mt-12 p-12 text-center text-muted-foreground shadow-card">Add creators from the admin panel to feature them here.</Card>
         ) : (
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
             {clients.map((c: any) => (
-              <div key={c.id} className="rounded-2xl border border-border bg-card p-6 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-glow">
-                <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
-                  {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+              <div key={c.id} className="glow-border rounded-2xl bg-card transition-transform hover:-translate-y-1">
+                <div className="relative z-[2] rounded-2xl bg-card p-6 text-center">
+                  <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
+                    {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+                  </div>
+                  <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
+                  {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
+                  {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
                 </div>
-                <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
-                {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
-                {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
               </div>
             ))}
           </div>
@@ -183,10 +189,10 @@ function Home() {
       {/* STATS */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 rounded-3xl border border-border bg-card p-10 shadow-card sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.label}>
+          {stats.map((s: any) => (
+            <div key={s.id}>
               <div className="font-display text-5xl font-semibold tracking-tight text-aqua-gradient">
-                <AnimatedCounter value={s.value} suffix={s.suffix} />
+                <AnimatedCounter value={s.value} suffix={s.suffix || ""} />
               </div>
               <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
             </div>

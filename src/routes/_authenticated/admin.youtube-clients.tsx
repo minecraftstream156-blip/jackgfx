@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
 const empty = { name: "", handle: "", subscribers: "", avatar_url: "", channel_url: "", featured: false, sort_order: 0 };
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/_authenticated/admin/youtube-clients")({
 function AdminYoutubeClients() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
+  const [editId, setEditId] = useState<string | null>(null);
   const [form, setForm] = useState(empty);
 
   const { data: items = [] } = useQuery({
@@ -33,7 +34,7 @@ function AdminYoutubeClients() {
   const save = useMutation({
     mutationFn: async () => {
       if (!form.name.trim()) throw new Error("Name is required");
-      const { error } = await supabase.from("youtube_clients").insert({
+      const payload = {
         name: form.name.trim(),
         handle: form.handle.trim() || null,
         subscribers: form.subscribers.trim() || null,
@@ -41,17 +42,38 @@ function AdminYoutubeClients() {
         channel_url: form.channel_url.trim() || null,
         featured: form.featured,
         sort_order: Number(form.sort_order) || 0,
-      });
-      if (error) throw error;
+      };
+      if (editId) {
+        const { error } = await supabase.from("youtube_clients").update(payload).eq("id", editId);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from("youtube_clients").insert(payload);
+        if (error) throw error;
+      }
     },
     onSuccess: () => {
-      toast.success("Creator added");
+      toast.success(editId ? "Creator updated" : "Creator added");
       qc.invalidateQueries({ queryKey: ["admin-yt-clients"] });
       setOpen(false);
+      setEditId(null);
       setForm(empty);
     },
     onError: (e: any) => toast.error(e.message),
   });
+
+  const startEdit = (c: any) => {
+    setEditId(c.id);
+    setForm({
+      name: c.name || "",
+      handle: c.handle || "",
+      subscribers: c.subscribers || "",
+      avatar_url: c.avatar_url || "",
+      channel_url: c.channel_url || "",
+      featured: !!c.featured,
+      sort_order: c.sort_order || 0,
+    });
+    setOpen(true);
+  };
 
   const del = useMutation({
     mutationFn: async (id: string) => {
@@ -80,12 +102,12 @@ function AdminYoutubeClients() {
           <h1 className="font-display text-3xl font-semibold tracking-tight">Creators</h1>
           <p className="mt-1 text-muted-foreground">YouTubers featured on your Clients page.</p>
         </div>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setEditId(null); setForm(empty); } }}>
           <DialogTrigger asChild>
             <Button className="rounded-full bg-gradient-primary text-primary-foreground shadow-glow"><Plus className="mr-1 h-4 w-4" /> Add creator</Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader><DialogTitle>Add creator</DialogTitle></DialogHeader>
+            <DialogHeader><DialogTitle>{editId ? "Edit creator" : "Add creator"}</DialogTitle></DialogHeader>
             <div className="grid gap-4">
               <div className="grid gap-2"><Label>Name</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="LuigiToan" /></div>
               <div className="grid gap-2"><Label>Handle</Label><Input value={form.handle} onChange={(e) => setForm({ ...form, handle: e.target.value })} placeholder="@LuigiToan" /></div>
@@ -98,7 +120,7 @@ function AdminYoutubeClients() {
               </div>
               <div className="grid gap-2"><Label>Sort order</Label><Input type="number" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} /></div>
               <Button onClick={() => save.mutate()} disabled={save.isPending} className="rounded-full bg-gradient-primary text-primary-foreground shadow-glow">
-                {save.isPending ? "Saving…" : "Add"}
+                {save.isPending ? "Saving…" : editId ? "Save changes" : "Add"}
               </Button>
             </div>
           </DialogContent>
@@ -119,6 +141,9 @@ function AdminYoutubeClients() {
                   <div className="truncate font-display font-semibold">{c.name}</div>
                   <div className="truncate text-xs text-muted-foreground">{c.handle || "—"} · {c.subscribers || "—"}</div>
                 </div>
+                <Button size="icon" variant="ghost" onClick={() => startEdit(c)} aria-label="Edit">
+                  <Pencil className="h-4 w-4" />
+                </Button>
                 <Button size="icon" variant="ghost" onClick={() => del.mutate(c.id)} aria-label="Delete">
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>

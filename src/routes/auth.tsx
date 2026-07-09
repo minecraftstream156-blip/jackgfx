@@ -13,8 +13,8 @@ import { Link as LinkIcon } from "lucide-react";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — JackOG GFX" },
-      { name: "description", content: "Sign in to the JackOG GFX client portal." },
+      { title: "Sign in — Jack GFX" },
+      { name: "description", content: "Sign in to the Jack GFX client portal." },
       { name: "robots", content: "noindex" },
     ],
   }),

@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "JackOG GFX",
+  name: "Jack GFX",
   tagline: "Thumbnails engineered for clicks",
   description:
     "A specialist Minecraft thumbnail studio. Bold characters, cinematic light, high-CTR compositions — built for creators who ship.",

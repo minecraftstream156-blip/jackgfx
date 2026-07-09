@@ -50,7 +50,7 @@
 }
 
 :root {
-  /* JackOG GFX — Deep black + electric blue */
+  /* Jack GFX — Deep black + electric blue */
   --radius: 1rem;
   --background: oklch(0.09 0.02 250);
   --foreground: oklch(0.98 0.01 220);
@@ -174,4 +174,58 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+@utility glow-border {
+  position: relative;
+  isolation: isolate;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    oklch(0.78 0.2 235) 0%,
+    oklch(0.6 0.24 265) 25%,
+    transparent 50%,
+    oklch(0.78 0.2 235) 75%,
+    oklch(0.6 0.24 265) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: glow-spin 6s linear infinite;
+  opacity: 0.85;
+  z-index: 1;
+}
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    oklch(0.78 0.2 235 / 0.55),
+    oklch(0.6 0.24 265 / 0.55),
+    transparent 55%,
+    oklch(0.78 0.2 235 / 0.55)
+  );
+  filter: blur(14px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+  animation: glow-spin 6s linear infinite;
+}
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes glow-spin {
+  to { --glow-angle: 360deg; }
 }

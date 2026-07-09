@@ -206,7 +206,7 @@ export type Database = {
       }
       portfolio_items: {
         Row: {
-          category: string
+          category: string | null
           client_name: string | null
           cover_image: string | null
           created_at: string
@@ -215,12 +215,12 @@ export type Database = {
           is_featured: boolean
           is_published: boolean
           media_urls: string[] | null
-          slug: string
-          title: string
+          slug: string | null
+          title: string | null
           updated_at: string
         }
         Insert: {
-          category: string
+          category?: string | null
           client_name?: string | null
           cover_image?: string | null
           created_at?: string
@@ -229,12 +229,12 @@ export type Database = {
           is_featured?: boolean
           is_published?: boolean
           media_urls?: string[] | null
-          slug: string
-          title: string
+          slug?: string | null
+          title?: string | null
           updated_at?: string
         }
         Update: {
-          category?: string
+          category?: string | null
           client_name?: string | null
           cover_image?: string | null
           created_at?: string
@@ -243,8 +243,8 @@ export type Database = {
           is_featured?: boolean
           is_published?: boolean
           media_urls?: string[] | null
-          slug?: string
-          title?: string
+          slug?: string | null
+          title?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -457,6 +457,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      site_stats: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          label: string
+          sort_order: number
+          suffix: string
+          updated_at: string
+          value: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          label: string
+          sort_order?: number
+          suffix?: string
+          updated_at?: string
+          value?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          label?: string
+          sort_order?: number
+          suffix?: string
+          updated_at?: string
+          value?: number
+        }
+        Relationships: []
       }
       testimonials: {
         Row: {
