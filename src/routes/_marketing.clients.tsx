@@ -50,14 +50,16 @@ function Clients() {
               <Wrapper
                 key={c.id}
                 {...(c.channel_url ? { href: c.channel_url, target: "_blank", rel: "noreferrer" } : {})}
-                className="group block rounded-2xl border border-border bg-card p-6 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-glow"
+                className="glow-border group block rounded-2xl bg-card transition-transform hover:-translate-y-1"
               >
-                <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
-                  {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+                <div className="relative z-[2] rounded-2xl bg-card p-6 text-center">
+                  <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
+                    {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+                  </div>
+                  <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
+                  {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
+                  {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
                 </div>
-                <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
-                {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
-                {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
               </Wrapper>
             );
           })}
