@@ -1,26 +1,37 @@
 import { Link } from "@tanstack/react-router";
 import { NAV, SITE } from "@/lib/site-data";
+import { useSiteSettings, s } from "@/hooks/use-site-settings";
 import { Instagram, Youtube, MessageCircle } from "lucide-react";
 import logoAsset from "@/assets/jackog-logo.png.asset.json";
 
 export function SiteFooter() {
+  const settings = useSiteSettings();
+  const siteName = s(settings, "site_name", SITE.name);
+  const logo = s(settings, "logo_url", logoAsset.url);
+  const description = s(settings, "description", SITE.description);
+  const email = s(settings, "email", SITE.email);
+  const discordHandle = s(settings, "discord_handle", SITE.discordHandle);
+  const discordUrl = s(settings, "discord_url", SITE.socials.discord);
+  const instagramUrl = s(settings, "instagram_url", SITE.socials.instagram);
+  const youtubeUrl = s(settings, "youtube_url", SITE.socials.youtube);
+  const crafted = s(settings, "crafted", SITE.crafted);
   return (
     <footer className="mt-24 border-t border-border bg-sidebar text-sidebar-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2">
-              <img src={logoAsset.url} alt={SITE.name} className="h-9 w-9 rounded-lg" />
-              <span className="font-display text-lg font-semibold">{SITE.name}</span>
+              <img src={logo} alt={siteName} className="h-9 w-9 rounded-lg object-cover" />
+              <span className="font-display text-lg font-semibold">{siteName}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-sidebar-foreground/70">
-              {SITE.description}
+              {description}
             </p>
             <div className="mt-6 flex gap-3">
               {[
-                { href: SITE.socials.discord, Icon: MessageCircle, label: "Discord" },
-                { href: SITE.socials.instagram, Icon: Instagram, label: "Instagram" },
-                { href: SITE.socials.youtube, Icon: Youtube, label: "YouTube" },
+                { href: discordUrl, Icon: MessageCircle, label: "Discord" },
+                { href: instagramUrl, Icon: Instagram, label: "Instagram" },
+                { href: youtubeUrl, Icon: Youtube, label: "YouTube" },
               ].map(({ href, Icon, label }) => (
                 <a
                   key={label}
@@ -48,14 +59,14 @@ export function SiteFooter() {
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-sidebar-foreground/50">Contact</div>
             <ul className="mt-4 space-y-2 text-sm text-sidebar-foreground/80">
-              <li>{SITE.email}</li>
-              <li>Discord: {SITE.discordHandle}</li>
+              <li>{email}</li>
+              <li>Discord: {discordHandle}</li>
             </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
-          <span>{SITE.crafted}</span>
+          <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+          <span>{crafted}</span>
         </div>
       </div>
     </footer>

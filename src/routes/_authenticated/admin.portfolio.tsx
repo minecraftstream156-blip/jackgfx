@@ -97,8 +97,8 @@ function AdminPortfolio() {
               <Button
                 size="icon"
                 variant="destructive"
-                onClick={() => remove.mutate(p.id)}
-                className="absolute right-2 top-2 h-8 w-8 opacity-0 transition-opacity group-hover:opacity-100"
+                onClick={() => { if (confirm("Delete this thumbnail?")) remove.mutate(p.id); }}
+                className="absolute right-2 top-2 h-9 w-9 shadow-lg"
                 aria-label="Delete"
               >
                 <Trash2 className="h-4 w-4" />

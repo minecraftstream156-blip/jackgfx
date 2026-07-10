@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV, SITE } from "@/lib/site-data";
+import { useSiteSettings, s } from "@/hooks/use-site-settings";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,6 +13,9 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const { pathname } = useLocation();
+  const settings = useSiteSettings();
+  const siteName = s(settings, "site_name", SITE.name);
+  const logo = s(settings, "logo_url", logoAsset.url);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -34,9 +38,9 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 group" aria-label={SITE.name}>
-          <img src={logoAsset.url} alt={SITE.name} className="h-9 w-9 rounded-lg shadow-glow" />
-          <span className="font-display text-lg font-semibold tracking-tight">{SITE.name}</span>
+        <Link to="/" className="flex items-center gap-2 group" aria-label={siteName}>
+          <img src={logo} alt={siteName} className="h-9 w-9 rounded-lg object-cover shadow-glow" />
+          <span className="font-display text-lg font-semibold tracking-tight">{siteName}</span>
         </Link>
         <nav className="hidden lg:flex items-center gap-1">
           {NAV.map((item) => (
