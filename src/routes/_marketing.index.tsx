@@ -7,6 +7,7 @@ import { PROCESS, SITE } from "@/lib/site-data";
 import { AnimatedCounter } from "@/components/marketing/animated-counter";
 import { supabase } from "@/integrations/supabase/client";
 import bannerAsset from "@/assets/jackog-banner.png.asset.json";
+import { useSiteSettings, s } from "@/hooks/use-site-settings";
 
 export const Route = createFileRoute("/_marketing/")({
   head: () => ({
@@ -21,6 +22,15 @@ export const Route = createFileRoute("/_marketing/")({
 });
 
 function Home() {
+  const settings = useSiteSettings();
+  const heroEyebrow = s(settings, "hero_eyebrow", "Now booking — 24h turnaround available");
+  const heroHeading = s(settings, "hero_heading", "Minecraft thumbnails");
+  const heroAccent = s(settings, "hero_heading_accent", "engineered for clicks");
+  const heroDesc = s(settings, "description", SITE.description);
+  const ctaPrimary = s(settings, "hero_cta_primary", "Open a ticket");
+  const ctaSecondary = s(settings, "hero_cta_secondary", "See thumbnails");
+  const banner = s(settings, "banner_url", bannerAsset.url);
+  const siteName = s(settings, "site_name", SITE.name);
   const { data: thumbs = [] } = useQuery({
     queryKey: ["featured-thumbs"],
     queryFn: async () => {
@@ -65,27 +75,27 @@ function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Now booking — 24h turnaround available
+              {heroEyebrow}
             </div>
             <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              Minecraft thumbnails{" "}
-              <span className="text-aqua-gradient">engineered for clicks</span>.
+              {heroHeading}{" "}
+              <span className="text-aqua-gradient">{heroAccent}</span>.
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground sm:text-xl">{SITE.description}</p>
+            <p className="mt-6 text-lg text-muted-foreground sm:text-xl">{heroDesc}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="rounded-full bg-gradient-primary text-primary-foreground shadow-glow hover:opacity-90">
-                <Link to="/contact">Open a ticket <Ticket className="ml-1.5 h-4 w-4" /></Link>
+                <Link to="/contact">{ctaPrimary} <Ticket className="ml-1.5 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full">
-                <Link to="/portfolio">See thumbnails <ArrowUpRight className="ml-1 h-4 w-4" /></Link>
+                <Link to="/portfolio">{ctaSecondary} <ArrowUpRight className="ml-1 h-4 w-4" /></Link>
               </Button>
             </div>
           </div>
           <div className="relative mx-auto mt-16 max-w-5xl">
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-8 rounded-[2rem] bg-gradient-primary opacity-30 blur-3xl" />
             <img
-              src={bannerAsset.url}
-              alt="Jack GFX — Thumbnail Agency"
+              src={banner}
+              alt={`${siteName} — Thumbnail Agency`}
               width={1600}
               height={900}
               className="relative rounded-[1.5rem] border border-border shadow-glow"
