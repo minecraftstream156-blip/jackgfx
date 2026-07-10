@@ -90,15 +90,15 @@ function AdminPortfolio() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((p: any) => (
-            <div key={p.id} className="glow-border group relative overflow-hidden rounded-xl bg-card shadow-card">
-              <div className="relative z-[2] aspect-video overflow-hidden rounded-xl bg-muted">
+            <div key={p.id} className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-card">
+              <div className="aspect-video overflow-hidden bg-muted">
                 {p.cover_image && <img src={p.cover_image} alt="" className="h-full w-full object-cover" />}
               </div>
               <Button
                 size="icon"
                 variant="destructive"
                 onClick={() => { if (confirm("Delete this thumbnail?")) remove.mutate(p.id); }}
-                className="absolute right-2 top-2 z-[3] h-9 w-9 shadow-lg"
+                className="absolute right-2 top-2 h-9 w-9 shadow-lg"
                 aria-label="Delete"
               >
                 <Trash2 className="h-4 w-4" />
