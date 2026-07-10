@@ -28,6 +28,7 @@ import { Route as AuthenticatedDashboardNotificationsRouteImport } from './route
 import { Route as AuthenticatedAdminYoutubeClientsRouteImport } from './routes/_authenticated/admin.youtube-clients'
 import { Route as AuthenticatedAdminTicketsRouteImport } from './routes/_authenticated/admin.tickets'
 import { Route as AuthenticatedAdminSiteStatsRouteImport } from './routes/_authenticated/admin.site-stats'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminPortfolioRouteImport } from './routes/_authenticated/admin.portfolio'
 import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
 import { Route as AuthenticatedAdminContactRouteImport } from './routes/_authenticated/admin.contact'
@@ -134,6 +135,12 @@ const AuthenticatedAdminSiteStatsRoute =
     path: '/site-stats',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminPortfolioRoute =
   AuthenticatedAdminPortfolioRouteImport.update({
     id: '/portfolio',
@@ -185,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/admin/contact': typeof AuthenticatedAdminContactRoute
   '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/site-stats': typeof AuthenticatedAdminSiteStatsRoute
   '/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
   '/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
@@ -208,6 +216,7 @@ export interface FileRoutesByTo {
   '/admin/contact': typeof AuthenticatedAdminContactRoute
   '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/site-stats': typeof AuthenticatedAdminSiteStatsRoute
   '/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
   '/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
@@ -236,6 +245,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/contact': typeof AuthenticatedAdminContactRoute
   '/_authenticated/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/_authenticated/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/site-stats': typeof AuthenticatedAdminSiteStatsRoute
   '/_authenticated/admin/tickets': typeof AuthenticatedAdminTicketsRouteWithChildren
   '/_authenticated/admin/youtube-clients': typeof AuthenticatedAdminYoutubeClientsRoute
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/admin/contact'
     | '/admin/faqs'
     | '/admin/portfolio'
+    | '/admin/settings'
     | '/admin/site-stats'
     | '/admin/tickets'
     | '/admin/youtube-clients'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin/contact'
     | '/admin/faqs'
     | '/admin/portfolio'
+    | '/admin/settings'
     | '/admin/site-stats'
     | '/admin/tickets'
     | '/admin/youtube-clients'
@@ -313,6 +325,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/contact'
     | '/_authenticated/admin/faqs'
     | '/_authenticated/admin/portfolio'
+    | '/_authenticated/admin/settings'
     | '/_authenticated/admin/site-stats'
     | '/_authenticated/admin/tickets'
     | '/_authenticated/admin/youtube-clients'
@@ -466,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSiteStatsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/portfolio': {
       id: '/_authenticated/admin/portfolio'
       path: '/portfolio'
@@ -530,6 +550,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminContactRoute: typeof AuthenticatedAdminContactRoute
   AuthenticatedAdminFaqsRoute: typeof AuthenticatedAdminFaqsRoute
   AuthenticatedAdminPortfolioRoute: typeof AuthenticatedAdminPortfolioRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminSiteStatsRoute: typeof AuthenticatedAdminSiteStatsRoute
   AuthenticatedAdminTicketsRoute: typeof AuthenticatedAdminTicketsRouteWithChildren
   AuthenticatedAdminYoutubeClientsRoute: typeof AuthenticatedAdminYoutubeClientsRoute
@@ -541,6 +562,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminContactRoute: AuthenticatedAdminContactRoute,
   AuthenticatedAdminFaqsRoute: AuthenticatedAdminFaqsRoute,
   AuthenticatedAdminPortfolioRoute: AuthenticatedAdminPortfolioRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminSiteStatsRoute: AuthenticatedAdminSiteStatsRoute,
   AuthenticatedAdminTicketsRoute: AuthenticatedAdminTicketsRouteWithChildren,
   AuthenticatedAdminYoutubeClientsRoute: AuthenticatedAdminYoutubeClientsRoute,
