@@ -126,7 +126,7 @@ function Home() {
         ) : (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {thumbs.map((t: any) => (
-              <div key={t.id} className="glow-border group overflow-hidden rounded-2xl bg-card transition-transform hover:-translate-y-1">
+              <div key={t.id} className="glow-border group rounded-2xl bg-card transition-transform hover:-translate-y-1">
                 <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted">
                   {t.cover_image && (
                     <img src={t.cover_image} alt="Thumbnail" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
