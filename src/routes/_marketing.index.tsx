@@ -8,6 +8,8 @@ import { AnimatedCounter } from "@/components/marketing/animated-counter";
 import { supabase } from "@/integrations/supabase/client";
 import bannerAsset from "@/assets/jackog-banner.png.asset.json";
 import { useSiteSettings, s } from "@/hooks/use-site-settings";
+import { useState } from "react";
+import { ThumbnailLightbox } from "@/components/marketing/thumbnail-lightbox";
 
 export const Route = createFileRoute("/_marketing/")({
   head: () => ({
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/_marketing/")({
 
 function Home() {
   const settings = useSiteSettings();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const heroEyebrow = s(settings, "hero_eyebrow", "Now booking — 24h turnaround available");
   const heroHeading = s(settings, "hero_heading", "Minecraft thumbnails");
   const heroAccent = s(settings, "hero_heading_accent", "engineered for clicks");
@@ -49,7 +52,7 @@ function Home() {
     queryFn: async () => {
       const { data } = await supabase
         .from("youtube_clients")
-        .select("id,name,handle,subscribers,avatar_url")
+        .select("id,name,handle,subscribers,avatar_url,channel_url")
         .order("featured", { ascending: false })
         .order("sort_order")
         .limit(8);
@@ -125,18 +128,25 @@ function Home() {
           </Card>
         ) : (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {thumbs.map((t: any) => (
-              <div key={t.id} className="glow-border group rounded-2xl bg-card transition-transform hover:-translate-y-1">
-                <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted">
+            {thumbs.map((t: any, i: number) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setOpenIndex(i)}
+                className="glow-border group rounded-2xl bg-card text-left transition-transform hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="View thumbnail"
+              >
+                <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted cursor-zoom-in">
                   {t.cover_image && (
                     <img src={t.cover_image} alt="Thumbnail" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   )}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         )}
         </div>
+        <ThumbnailLightbox items={thumbs as any} index={openIndex} onClose={() => setOpenIndex(null)} onIndexChange={setOpenIndex} />
       </section>
 
       {/* PROCESS */}
@@ -175,18 +185,25 @@ function Home() {
           <Card className="mt-12 p-12 text-center text-muted-foreground shadow-card">Add creators from the admin panel to feature them here.</Card>
         ) : (
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            {clients.map((c: any) => (
-              <div key={c.id} className="glow-border rounded-2xl bg-card transition-transform hover:-translate-y-1">
-                <div className="relative z-[2] rounded-2xl bg-card p-6 text-center">
-                  <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
-                    {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+            {clients.map((c: any) => {
+              const Wrapper: any = c.channel_url ? "a" : "div";
+              return (
+                <Wrapper
+                  key={c.id}
+                  {...(c.channel_url ? { href: c.channel_url, target: "_blank", rel: "noreferrer" } : {})}
+                  className="glow-border block rounded-2xl bg-card transition-transform hover:-translate-y-1"
+                >
+                  <div className="relative z-[2] rounded-2xl bg-card p-6 text-center">
+                    <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border border-border bg-muted">
+                      {c.avatar_url && <img src={c.avatar_url} alt={c.name} className="h-full w-full object-cover" />}
+                    </div>
+                    <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
+                    {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
+                    {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
                   </div>
-                  <div className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{c.name}</div>
-                  {c.handle && <div className="text-xs text-muted-foreground">{c.handle}</div>}
-                  {c.subscribers && <div className="mt-3 font-display text-2xl font-semibold text-aqua-gradient">{c.subscribers}</div>}
-                </div>
-              </div>
-            ))}
+                </Wrapper>
+              );
+            })}
           </div>
         )}
         <div className="mt-10 text-center">

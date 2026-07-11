@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { ThumbnailLightbox } from "@/components/marketing/thumbnail-lightbox";
 
 export const Route = createFileRoute("/_marketing/portfolio")({
   head: () => ({
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/_marketing/portfolio")({
 });
 
 function Portfolio() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { data: items = [] } = useQuery({
     queryKey: ["thumbnails"],
     queryFn: async () => {
@@ -41,17 +44,24 @@ function Portfolio() {
         </Card>
       ) : (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((p: any) => (
-            <div key={p.id} className="glow-border group rounded-2xl bg-card transition-transform hover:-translate-y-1">
-              <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted">
+          {items.map((p: any, i: number) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setOpenIndex(i)}
+              className="glow-border group rounded-2xl bg-card text-left transition-transform hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label="View thumbnail"
+            >
+              <div className="relative z-[2] aspect-video overflow-hidden rounded-2xl bg-muted cursor-zoom-in">
                 {p.cover_image && (
                   <img src={p.cover_image} alt="Thumbnail" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
       )}
+      <ThumbnailLightbox items={items as any} index={openIndex} onClose={() => setOpenIndex(null)} onIndexChange={setOpenIndex} />
     </div>
   );
 }
