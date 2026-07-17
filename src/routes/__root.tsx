@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Brand identity, web & product design, motion, and campaigns for ambitious teams.",
+          "Jack GFX is a digital creative agency crafting brand identities, motion, and product experiences for ambitious teams.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,8 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Jack GFX is a digital creative agency crafting brand identities, motion, and product experiences for ambitious teams." },
       { property: "og:description", content: "Jack GFX is a digital creative agency crafting brand identities, motion, and product experiences for ambitious teams." },
       { name: "twitter:description", content: "Jack GFX is a digital creative agency crafting brand identities, motion, and product experiences for ambitious teams." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f197e039-e59a-4651-948c-8e492f8a5f94/id-preview-d55f359b--01199726-a488-4235-954a-e0ea6eb8743f.lovable.app-1783310577080.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f197e039-e59a-4651-948c-8e492f8a5f94/id-preview-d55f359b--01199726-a488-4235-954a-e0ea6eb8743f.lovable.app-1783310577080.png" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/3cc63e3b-f771-4866-9a33-34d2d2bfb10d" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/3cc63e3b-f771-4866-9a33-34d2d2bfb10d" },
     ],
     links: [
       {
